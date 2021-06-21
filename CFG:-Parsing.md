@@ -13,9 +13,14 @@
 * **Parent:** The **Block** containing a child **Property** or **Block**.
 * **Open Brace: (`{`)** Beginning of a **Block**. (**Block** property's children)
 * **Close Brace: (`}`)** End of a **Block**. (**Block** property's children)
-* **Namespace:** Another term to describe a **Block**, usually when discussing separation of information.
 * **Depth:** The number of **Blocks** deep a **Property** is.
 * **Root:** A **Property** or **Block** that is not contained within another **Block**. (**Depth** equals `0`)
+
+#### Synonyms
+
+Different terms that can be used to describe the same information as above.
+
+* **Namespace:** Another term to describe a **Block**, usually when discussing separation of information.
 
 <!--
 
@@ -59,9 +64,32 @@ Rows are listed in the order that parsing occurs.
 |:----------|:-------|
 |Close Brace|Matched at any time, does not affect **Key**/**Value** parser state<br>**Depth - 1**|
 |Key        |First matched token (that is not `}`)|
-|Value      |Second matched token (that is not `}`)<br>**Start new property**|
+|Value      |Second matched token (that is not `}`)<br>**Start new property at current Depth**|
 |Open Brace |**Value** token equals `{`<br>**Depth + 1**|
 
+
+#### About Depth
+
+Note that **Depth** is tracked using the current property being parsed.
+
+Any **Close Brace** encountered will lower the depth of the current property, *even if that property has already assigned its **Key** and is waiting for its **Value** token next!* *This can even decrease the **Depth** below `0`!*
+
+As for the **Open Brace**, this can only change the **Depth** in an expected manner. Once a **Value** token is parsed, a new property is created. Only *after* creating this new property, will the previous token be checked, and if it's an **Open Brace**, the new property's **Depth** will be increased.
+
+
+### Storage
+
+CFGPoperties are stored in a doubly-linked list. The only attribute that tracks a property's hierarchy in the file is Depth.
+
+|Type|Value|Description|
+|:---|:----|:----------|
+|`char*`|TokensData|Tokenized file data allocation<br>(Only stored by first property)|
+|`const char*`|Key|Pointer to key in TokensData|
+|`const char*`|Value|Pointer to value in TokensData|
+|`uint32`|Depth|
+|`uint32`|Field10|Unknown usage, assigned `0`|
+|`CFGProperty*`|Next|Next property read from the file|
+|`CFGProperty*`|Previous|Last property read from the file|
 
 <!--
 ## Points of Failure
