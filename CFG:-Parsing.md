@@ -21,6 +21,7 @@
 Different terms that can be used to describe the same information as above.
 
 * **Namespace:** Another term to describe a **Block**, usually when discussing separation of information.
+* **Tree:** Used to describe the entirety of a CFG file (or **Block**) in certain contexts. Consider the **Root** block (`Lego*`) as the trunk, and all children as branches.
 
 <!--
 
@@ -100,3 +101,19 @@ There are a few issues that can occur with either malformed CFG syntax, or valid
 
 These are **not** valid comments
 -->
+
+## Cafeteria
+
+TODO: Reconfirm most of this information later.
+
+The Cafeteria mod manager parses CFG files a bit differently from LegoRR, when performing modifications. Keep this in mind when editing by hand `Lego.cfg` (and other CFG-like files), so that both programs will treat the contents the same.
+
+Properties are parsed **by line** (I think). At most one property can be defined on a single line.
+
+Line endings are expected to use the **CRLF** (`\r\n`) format. (This also holds true for `script.txt`). In most cases, this shouldn't an issue when editing files on Windows, but many modern text editors (such as VSCode) may default to **LF** (`\n`) line endings.
+
+Only the first two tokens on a line are parsed, so unlike LegoRR, invalid `//` comments or other unexpected information will usually be ignored and cleaned up.
+
+A property is considered to be a block if there is only **one** token on a line, **or** if the second(?) token on a line equals `{`. This is done to handle the fact that some CFG blocks put the **Open Brace** on the next line.
+
+CFG modification uses the `\` character as a path separator for looking up blocks and properties (where LegoRR uses `::` as a path separator *in most cases*). This effectively restricts block names and property keys from using the `\` character.
