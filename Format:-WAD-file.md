@@ -15,11 +15,15 @@ Keep in mind that the executable name **should** start with `Lego` for *numerous
 
 WAD files **do not** need to exist in order. Essentially, the file `LegoRR9.WAD` can exist even if no others are present, and LegoRR will still use it.
 
-Lower number WAD files **have higher priority** over higher numbered files. If a file entry being searched for exists in multiple WAD files, the first-found file entry in the lower-numbered WAD file will **always be used**.
+Higher number WAD files **have higher priority** over lower numbered files. If a file entry being searched for exists in multiple WAD files, the first-found file entry in the higher-numbered WAD file will **always be used**. This allows for a form of incremental updating, by adding new WAD files onto your existing game.
 
 Relative file paths in WAD files are listed *relative* to the Data directory. So `Data\Lego.cfg` would be listed as `Lego.cfg` in a WAD file. And `Data\Sounds\DRIP1.WAV` would be listed as `Sounds\DRIP1.WAV`.
 
 WAD file entry paths should **always** use ``\`` backslash path separators. This is a rule of thumb that should be maintained for all aspects of LEGO Rock Raiders.
+
+### Community Edition
+
+[LEGO Rock Raiders: Community Edition](https://www.rockraidersunited.com/topic/8638-rock-raiders-community-edition-v1031/) supports WAD files just like the original. However the [Cafeteria](https://www.rockraidersunited.com/topic/4521-cafeteria-10-beta-7-launcher-mod-loader-for-lrr/) mod manager always creates a `LegoRR0.WAD`-named WAD file, meaning this would need to be manually renamed after every rebuild with mods.
 
 ## Game data sources
 
@@ -30,7 +34,7 @@ WAD files are **not required**, but **a Data directory is required** in order to
 **About Streaming:** A handful of media file types are streamed (where data is read as-needed). This is true for AVI videos, OGG music, and WAV files present in the ``Sounds\Streamed\`` folder. For WAV files, streaming is specified by the `@` prefix on a file path in the `Samples` block in `Lego.cfg`.
 
 
-#### WAD files 0-9
+#### WAD files 9-0
 
 1. WAD files can only be used to **read** data.
 2. WAD files **cannot** support streaming of files, they must be read in-full upon usage. (WAD files only have one file handle open to them at any given time)
