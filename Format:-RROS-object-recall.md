@@ -44,4 +44,4 @@ Flags corresponding to an object's trained abilities.
 |Geologist |`0x20`|5  |
 |          |      |   |
 |None      | `0x0`|-  |
-|All       |`0x2f`|-  |
+|All       |`0x3f`|-  |
