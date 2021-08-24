@@ -6,6 +6,7 @@ Recall is only performed on MiniFigure object types. It's not known yet if non-P
 
 Object recall functions as a stack. The latest object to be added to the list will be recalled the soonest. In this case, that would be the last Recall entry in the file.
 
+At runtime, Object recall data is stored in a dynamically allocated array, meaning there are no hard limits on the maximum number of recall objects per file.
 
 ## File format
 
