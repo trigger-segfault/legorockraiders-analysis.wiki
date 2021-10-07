@@ -4,6 +4,7 @@ The `.blx` file is a format seen paired with `.map` files in a level folder.
 
 Previously it was thought that these were an older type of `.map` format, but that's not the case. These files exist, solely to be used in DDI's level editor as icons for the respective `.map` file type.
 
+However, `.blx` files *are* the predecessor to an older `.blk` format seen in TestLevels (the structure remains mostly the same, but `.blk` contains much more redundant info and string tags.)
 
 # File Format
 
