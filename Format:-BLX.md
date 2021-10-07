@@ -1,0 +1,19 @@
+# Format: BLX block graphics
+
+The `.blx` file is a format seen paired with `.map` files in a level folder.
+
+Previously it was thought that these were an older type of `.map` format, but that's not the case. These files exist, solely to be used in DDI's level editor as icons for the respective `.map` file type.
+
+
+# File Format
+
+Icon images are stored in true 16-bit color:
+
+```
+channel: RRRR RGGG GGGB BBBB
+    bit: 31                0
+```
+
+TODO: vertically flipped?
+
+TODO: binary format
