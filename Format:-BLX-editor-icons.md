@@ -8,7 +8,7 @@ Unlike the `.map` files, however, `.blx` files *are* the predecessor to an older
 
 ## File format
 
-**Byte Order:** Little Endian
+**Byte Order:** Big Endian
 
 ### BLX Header
 
