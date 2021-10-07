@@ -30,6 +30,8 @@ Type      |Value |Description
 
 ### CryOre (`cror.map`)
 
+**Config:** <code>CryOreMap &zwj; file\path\to.map</code> <code>[<i>:modifier</i>]</code>
+
 **No Spawn:** `0000`
 
 |\#    |Crystal Lv0|Ore Lv0|Crystal Lv1|Ore Lv1|
@@ -51,7 +53,13 @@ Type      |Value |Description
 
 ### Predug (`dugg.map`)
 
+**Config:** <code>PredugMap &zwj; file\path\to.map</code> <code>[<i>:modifier</i>]</code>
+
 **Wall:** `0000`
+
+<table><tbody><tr>
+  <td><b>Wall</b></td>  <td><code>0000</code></td>
+</tr></tbody></table>
 
 |Type         |Exposed|Hidden|
 |:-----------:|-----:|-----:|
@@ -60,6 +68,8 @@ Type      |Value |Description
 
 
 ### Emerge (`emrg.map`/`emer.map`)
+
+**Config:** <code>EmergeMap &zwj; file\path\to.map</code>
 
 **No Emerge:** `0000`
 
@@ -73,6 +83,8 @@ Type      |Value |Description
 
 
 ### Erode (`erod.map`)
+
+**Config:** <code>ErodeMap &zwj; file\path\to.map</code>
 
 **No Erosion:** `0000`
 
@@ -99,6 +111,8 @@ Type      |Value |Description
 
 ### Fallin (`fall.map`)
 
+**Config:** <code>FallinMap &zwj; file\path\to.map</code>
+
 **No Fallin:** `0000`
 
 |Unknown|Low   |Medium|High  |V.High|
@@ -108,6 +122,8 @@ Type      |Value |Description
 
 ### Path (`path.map`)
 
+**Config:** <code>PathMap &zwj; file\path\to.map</code> <code>[<i>:modifier</i>]</code>
+
 **No Path:** `0000`
 
 |Type          |      |
@@ -116,6 +132,8 @@ Type      |Value |Description
 |**Power Path**|`0002`|
 
 ### Terrain (`surf.map`)
+
+**Config:** <code>TerrainMap &zwj; file\path\to.map</code> <code>[<i>:modifier</i>]</code>
 
 **None:** `0000`
 
