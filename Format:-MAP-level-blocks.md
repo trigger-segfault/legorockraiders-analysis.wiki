@@ -27,6 +27,7 @@ Type      |Value |Description
 |`uint16` |Value |Value whose meaning varies by map type|
 -->
 
+
 ### CryOre (`cror.map`)
 
 **No Spawn:** `0000`
@@ -86,6 +87,26 @@ Type      |Value |Description
 |**Medium**|`000f`|`0010`|
 |**Fast**  |`0011`|`0012`|
 |**V.Fast**|`0013`|`0014`|
+
+
+### Fallin (`fall.map`)
+
+**No Fallin:** `0000`
+
+|Unknown|Low   |Medium|High  |V.High|
+|:-----:|-----:|-----:|-----:|-----:|
+|**FlagOff**|`0001`|`0002`|`0003`|`0004`|
+|**FlagOn** |`0005`|`0006`|`0007`|`0008`|
+
+### Path (`path.map`)
+
+**No Path:** `0000`
+
+|Type          |      |
+|:------------:|-----:|
+|**Rubble**    |`0001`|
+|**Power Path**|`0002`|
+
 
 <!--
 |*unused*|*unused*|*unused*|*unused*|
