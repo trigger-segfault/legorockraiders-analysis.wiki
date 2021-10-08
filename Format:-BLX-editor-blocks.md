@@ -32,3 +32,21 @@ Unlike the `.map` files, however, `.blx` files *are* the predecessor to an older
 channel: RRRR RGGG GGGB BBBB
     bit: 31                0
 ```
+
+
+<!--
+```
+cnt, (types, values) = num levels | next...
+
+cror: 21, ( 4, 5) = 32
+dugg:  3, ( 2, 1) = 27 |  5, ( 2, 2) = 6
+emer: 61, ( 6,10) = 2
+emrg: 61, ( 6,10) = 11
+erod: 11, ( 2, 5) = 16
+fall:  9, ( 4, 2) = 13
+high: 17, (16, 1) = 33
+path:  3, ( 1, 2) = 18
+surf: 12, (11, 1) = 33
+tuto: 51, (10, 5) = 23
+```
+-->
