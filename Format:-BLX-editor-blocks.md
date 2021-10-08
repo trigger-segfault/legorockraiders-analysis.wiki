@@ -38,6 +38,11 @@ channel: RRRR RGGG GGGB BBBB
 ```
 cnt, (types, values) = num levels | next...
 
+>>> dispblkfiles()
+height : 16, (68) = 3
+predug :  2, (12) = 3
+terrain:  7, (32) = 3
+>>> dispblxfiles()
 cror: 21, ( 4, 5) = 32
 dugg:  3, ( 2, 1) = 27 |  5, ( 2, 2) = 6
 emer: 61, ( 6,10) = 2
