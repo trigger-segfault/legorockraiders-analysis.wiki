@@ -13,7 +13,7 @@ An older format for level editor block icons, that was replaced in favor of [[BL
 |:------|:---------|:-----|:-|
 |`0,4`  |`char[4]` |"INDX"|File signature|
 |`4,4`  |`uint32`  |Unknown|**PREDUG.BLK:** `12`, **TERRAIN.BLK:** `32`, **HEIGHT.BLK:** `68`|
-|`8,4`  |`uint32`  |Count |Number of icons|
+|`8,4`  |`uint32`  |Count |Number of icons<br>**PREDUG.BLK:** `02`, **TERRAIN.BLK:** `07`, **HEIGHT.BLK:** `16`|
 |`c,4N` |*`uint32[N]`*|Offsets|Icon offsets, relative to end of this table (first should be `0`)|
 |`10,*N`|*Icon\[N\]*|Icons |Region of icons data. Refer to offsets, over reading without seeking|
 
