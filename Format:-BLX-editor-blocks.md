@@ -1,4 +1,4 @@
-# Format: BLX editor icons
+# Format: BLX editor blocks
 
 The `.blx` file is a format seen paired with `.map` files in a level folder.
 
