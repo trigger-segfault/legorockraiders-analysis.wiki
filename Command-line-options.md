@@ -75,12 +75,12 @@ Numbers with <code>&ge;</code> will **also** be applied at higher levels. Number
 |Level        |Name|Description|
 |:------------|:---|:----------|
 |   =&nbsp;`0`|Off|The `-showversion` option will be properly displayed.|
-|&ge;&nbsp;`1`|Basic debugging|Allows skipping intro videos. Overrides the following Lego.cfg properties:<br>`ShowDebugToolTips TRUE`<br>`AllowDebugKeys TRUE`<br>`AllowEditMode TRUE`|
-|&ge;&nbsp;`2`|No&#8209;skill gameplay|Disables non-NERPs failure conditions, and preserves game speed in eye view and shoulder view.|
+|&ge;&nbsp;`1`|Basic|Allows skipping intro videos. Overrides the following Lego.cfg properties:<br>`ShowDebugToolTips TRUE`<br>`AllowDebugKeys TRUE`<br>`AllowEditMode TRUE`|
+|&ge;&nbsp;`2`|No&#8209;skill gameplay|Disables certain non-NERPs failure conditions, and preserves game speed in eye view and shoulder view.|
 |&ge;&nbsp;`3`|No front end|Disable front end screens, menus, and intro videos. Overrides the following Lego.cfg properties:<br>`DontPlayAvis TRUE`<br>`FrontEnd FALSE`|
-|&ge;&nbsp;`4`|unknown|Performs extra unknown objective checks.|
+|&ge;&nbsp;`4`|No briefing|Disables mission start/end briefing.|
 |&ge;&nbsp;`5`|No auto&#8209;game speed|Landslides and such will never reset the game speed to 100%. Functionally disables the following in-game options:<br>`Automatic Game Speed: ON`|
-|  =&nbsp;`10`|Batch level testing|Immediately loads and tests all levels one after the other. Then performs a full shutdown with proper memory cleanup.|
+|  =&nbsp;`10`|Batch level testing|Immediately ends a level once started, and performs proper memory cleanup on shutdown.<br>**Functionally:** *Loads and tests all levels one after the other. Then performs a full shutdown with proper memory cleanup.*|
 |  =&nbsp;`11`|Forget on restart|Clears object recall list when restarting a mission.|
 
 
