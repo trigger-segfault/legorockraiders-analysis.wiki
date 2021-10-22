@@ -9,7 +9,7 @@ Command line options are case insensitive. Quotes should not be used to surround
 |`-nosound`        |Mutes all sound and music (except for movies). Functionally disables the following in-game options:<br>`SFX Volume`<br>`Music: ON`<br>`Sound Effects: ON`|
 |`-insistOnCD`     |Requires a CD installation (searches for `CDROM:\Data\cd.key`). Due to bugs, this ends up preventing the game from running at all.|
 |`-nm`             |*"**N**o texture **m**anagement"*, Disables texture management. Automatically applied if Lego.cfg `TextureUsage*2 <= Free Video Memory`.|
-|`-ftm`            |*"**F**orce **t**exture **m**anagement"*, Prevents `-nm` (*"**N**o texture **m**anagement"*) from being automatically applied (but has no effect when `-nm` option is used).|
+|`-ftm`            |*"**F**orce **t**exture **m**anagement"*, Forces the video card to use all available texture memory and disables in-game dynamic lighting (except for walls). Prevents `-nm` (*"**N**o texture **m**anagement"*) from being automatically applied (but has no effect when `-nm` option is used).|
 |`-fvf`            |*"**F**orce **v**ertex **f**og"*, Creates a gradual fog effect while in eye view or shoulder view. (normally "Table" fog is used in place of this setting).|
 |`-best`           |*"**Best** fit"*, Skips showing the Mode Selection dialog and automatically chooses the last driver/device, and first screen mode in list.|
 |`-window`         |Launches in windowed mode when used with the `-best` option.|
