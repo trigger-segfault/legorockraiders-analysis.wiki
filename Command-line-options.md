@@ -33,6 +33,7 @@ Command line options are case insensitive. Quotes should not be used to surround
 
 <!-- Only one flag remains<br>`32768` "Block fade transitions (0x8000)" (block textures will transition into their new state, only seems to work correctly with `-ftm`, otherwise the transition is delayed and then immediately changes when done)<br>Because no other flags exist, it's easier to specify <code>-flags&nbsp;99999</code> (which includes the above flag in the number).-->
 
+
 ### Shortcut options
 
 Shortcuts created during LRR installation use the following command line options: <sup>\[needs verification\]</sup>
@@ -43,22 +44,20 @@ Shortcuts created during LRR installation use the following command line options
 |LEGO Rock Raiders - Enhanced|`-best`|
 |LEGO Rock Raiders - Standard|`-best -reducesamples -reduceanimation -reducepromeshes -reduceflics -reduceimages`|
 
-<!--
-**LEGO Rock Raiders - Enhanced:** `-best`
-
-**LEGO Rock Raiders - Standard:** `-best -reducesamples -reduceanimation -reducepromeshes -reduceflics -reduceimages`
--->
+**Note:** Command line options for *(autorun)* are read from the `AutorunParameters` registry value.
 
 
-### CLGen options
+### CLGen additional options
 
-The program `CLGen.exe` is used to add additional command line options when running any instance of LRR. The following choices are provided as a selection for the user's graphics card.
+The program `CLGen.exe` is used to change the set of additional command line arguments added when running *any* instance of LRR. The following choices are provided as a selection for the user's graphics card.
 
 |Item    |Additional Options|
 |:-------|:-----|
 |Default |` `   |
 |Voodoo2 |`-ftm`|
 |Savage3D|`-fvf`|
+
+**Note:** Command line options assigned with `CLGen.exe` are read from the `StandardParameters` registry value.
 
 
 ***
@@ -75,75 +74,38 @@ Numbers with <code>&ge;</code> will **also** be applied at higher levels. Number
 |Level        |Name|Description|
 |:------------|:---|:----------|
 |   =&nbsp;`0`|Off|The `-showversion` option will be properly displayed.|
-|&ge;&nbsp;`1`|Basic|Allows skipping intro videos. Overrides the following Lego.cfg properties:<br>`ShowDebugToolTips TRUE`<br>`AllowDebugKeys TRUE`<br>`AllowEditMode TRUE`|
-|&ge;&nbsp;`2`|No&#8209;skill gameplay|Disables certain non-NERPs failure conditions, and preserves game speed in eye view and shoulder view.|
-|&ge;&nbsp;`3`|No front end|Disable front end screens, menus, and intro videos. Overrides the following Lego.cfg properties:<br>`DontPlayAvis TRUE`<br>`FrontEnd FALSE`|
-|&ge;&nbsp;`4`|No briefing|Disables mission start/end briefing.|
-|&ge;&nbsp;`5`|No auto&#8209;game speed|Landslides and such will never reset the game speed to 100%. Functionally disables the following in-game options:<br>`Automatic Game Speed: ON`|
-|  =&nbsp;`10`|Batch level testing|Immediately ends a level once started, and performs proper memory cleanup on shutdown.<br>**Functionally:** *Loads and tests all levels one after the other. Then performs a full shutdown with proper memory cleanup.*|
+|&ge;&nbsp;`1`|Basic|Allows skipping intro videos and enables debug keys. Overrides the following Lego.cfg properties:<br>`ShowDebugToolTips TRUE`<br>`AllowDebugKeys TRUE`<br>`AllowEditMode TRUE`|
+|&ge;&nbsp;`2`|Quick gameplay|Disables certain non-NERPs failure conditions(?), and preserves game speed in eye view and shoulder view.|
+|&ge;&nbsp;`3`|No front end|Disable Front End screens, menus, and intro videos. Overrides the following Lego.cfg properties:<br>`DontPlayAvis TRUE`<br>`FrontEnd FALSE`|
+|&ge;&nbsp;`4`|No mission|Disables mission start/end briefing, and prevents level failure.|
+|&ge;&nbsp;`5`|No&nbsp;auto&#8209;speed|Landslides and other danger events will never reset the game speed. Functionally disables the following in-game options:<br>`Automatic Game Speed: ON`|
+|  =&nbsp;`10`|Batch level testing|Immediately ends a level once started, and performs proper memory cleanup on shutdown.<br>**Full effect:** *Loads and tests all levels one after the other. Then performs a full shutdown with proper memory cleanup.*|
 |  =&nbsp;`11`|Forget on restart|Clears object recall list when restarting a mission.|
+
+
+<!--#### About disable front end
+
+
+**Note:** When the Front End is disable, the game will -->
+
+**Insight:** Programmer modes that disable the Front End are intended to be used with the debug key: <kbd>L</kbd> *"Instantly exits to the level results screen."*, which allows the debugger to quickly jump to the desired level based on their order of appearance.
+
 
 
 ## Experimental flags
 
-Optional features that can be enabled with the <code>-flags&nbsp;&lt;bitflags&gt;</code> command line option. Only one remaining flag exists in the release build.
+Optional features that can be enabled with the `-flags` command line argument. Only one remaining flag exists in the release build.
 
 |Flag   |Name|Description|
 |:------|:---|:----------|
-|`32768`|Block&nbsp;fade|Bock textures will fade-transition into their new state when changed (except for roof textures). Only seems to work correctly with `-ftm` option, otherwise the transition is delayed and then immediately changes when done.|
+|`32768`|Block&nbsp;fade|Bock textures will fade-transition into their new state when changed (except roof textures).<br>Only works as intended when used with the `-ftm` (*"**F**orce **t**exture **m**anagement"*) option, otherwise the change is immediate but delayed until the end of the transition time.|
 
-Because no other flags exist, it's easier to remember and specify <code>-flags&nbsp;99999</code> (which includes the above flag in the number).
-
-
-
-<!--
-
-|Level|Name|Description|
-|:----|:---|:----------|
-|=&nbsp;`0`|Off|
-|&ge;&nbsp;`1`|"Basic"|(allows skipping intro videos)|
-|&ge;&nbsp;`2`|"Quick gameplay"|(disables **non-NERPs** failure conditions and preserves game speed in eye view and shoulder view)|
-|&ge;&nbsp;`3`|"No front end"|(also disables intro videos)|
-|&ge;&nbsp;`4`|"unknown"|(performs extra unknown objective checks)|
-|&ge;&nbsp;`5`|"No auto-game speed"|(landslides and such will never reset the game speed to 100%)|
-|=&nbsp;`10`|"Batch level testing"|(**exact number**, immediately loads and test all levels one after the other, then performs a full shutdown with proper memory cleanup)|
-|=&nbsp;`11`|"Forget on restart"|(**exact number**, clears object recall when restarting a mission)|
+**Tip:** Because no other flags exist, it's easier to remember and specify <code>-flags&nbsp;99999</code> (which includes the above flag in the number).
 
 
-|<code>-programmer&nbsp;\[mode\]</code>|Programmer level (defaults to `1` when mode is unspecified or `0`). Enables additional debug features. Higher levels have more drastic effects on game functions.<br>`1` "Basic" (allows skipping intro videos)<br>`2` "Tester call" (disables **non-NERPs** failure conditions and preserves game speed in eye view and shoulder view)<br>`3` "No front end" (also disables intro videos)<br>`4` (unknown)<br>`5` "Disable auto-game speed" (landslides and such will never reset the game speed to 100%)<br>`10` "Batch level testing" (**exact number**, immediately loads and test all levels one after the other, then performs a full shutdown with proper memory cleanup)<br>`11` "Forget OL on Restart" (**exact number**, clears object recall when restarting a mission)|
 
+***
 
-|Exact|Level|Description|
-|:---:|:---:|:----------|
-|&ge;|`1`|"Basic" (allows skipping intro videos)|
-|&ge;|`2`|"Tester call" (disables **non-NERPs** failure conditions and preserves game speed in eye view and shoulder view)|
-|&ge;|`3`|"No front end" (also disables intro videos)|
-|&ge;|`4`|(unknown)|
-|&ge;|`5`|"Disable auto-game speed" (landslides and such will never reset the game speed to 100%)|
-|=|`10`|"Batch level testing" (**exact number**, immediately loads and test all levels one after the other, then performs a full shutdown with proper memory cleanup)|
-|=|`11`|"Forget OL on Restart" (**exact number**, clears object recall when restarting a mission)|
-
-|     |Lv|Description|
-|:---:|:---:|:----------|
-|&ge;|`1`|"Basic" (allows skipping intro videos)|
-|&ge;|`2`|"Tester call" (disables **non-NERPs** failure conditions and preserves game speed in eye view and shoulder view)|
-|&ge;|`3`|"No front end" (also disables intro videos)|
-|&ge;|`4`|(unknown)|
-|&ge;|`5`|"Disable auto-game speed" (landslides and such will never reset the game speed to 100%)|
-|**=**|`10`|"Batch level testing" (**exact number**, immediately loads and test all levels one after the other, then performs a full shutdown with proper memory cleanup)|
-|**=**|`11`|"Forget OL on Restart" (**exact number**, clears object recall when restarting a mission)|
-
-
-|Exact|Level|Description|
-|:-|:-|:-|
-|&ge;|`1`|"Basic" (allows skipping intro videos)|
-|&ge;|`2`|"Tester call" (disables **non-NERPs** failure conditions and preserves game speed in eye view and shoulder view)|
-|&ge;|`3`|"No front end" (also disables intro videos)|
-|&ge;|`4`|(unknown)|
-|&ge;|`5`|"Disable auto-game speed" (landslides and such will never reset the game speed to 100%)|
-|=|`10`|"Batch level testing" (**exact number**, immediately loads and test all levels one after the other, then performs a full shutdown with proper memory cleanup)|
-|=|`11`|"Forget objects on Restart" (**exact number**, clears object recall list when restarting a mission)|
--->
 
 ## See also
 
