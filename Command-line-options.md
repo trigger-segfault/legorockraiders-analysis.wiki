@@ -88,7 +88,7 @@ Numbers with <code>&ge;</code> will **also** be applied at higher levels. Number
 
 **Note:** When the Front End is disable, the game will -->
 
-**Insight:** Programmer modes that disable the Front End are intended to be used with the debug key: <kbd>L</kbd> *"Instantly exits to the level results screen."*, which allows the debugger to quickly jump to the desired level based on their order of appearance.
+**Insight:** Programmer modes that disable the Front End are intended to be used with the debug key: <kbd>L</kbd> *"Instantly exits to the level results screen."*, which allows the debugger to quickly cycle to the desired level based on their order of appearance.
 
 
 
