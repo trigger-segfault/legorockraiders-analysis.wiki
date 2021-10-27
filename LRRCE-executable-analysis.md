@@ -90,7 +90,7 @@ The following differences have been noted between the `LegoRR.exe` and `LegoRRCE
 + 0040025c 00 00 00 00     ddw       0h                      PointerToLinenumbers
 + 00400260 00 00           dw        0h                      NumberOfRelocations
 + 00400262 00 00           dw        0h                      NumberOfLinenumbers
-+ 00400264 20 00 00 e0     SectionF  E0000020h               Characterists = IMAGE_SCN_CNT_CODE | IMAGE_SCN_MEM_EXECUTE | IMAGE_SCN_MEM_READ | IMAGE_SCN_MEM_WRITE
++ 00400264 20 00 00 e0     SectionF  E0000020h               Characteristics = IMAGE_SCN_CNT_CODE | IMAGE_SCN_MEM_EXECUTE | IMAGE_SCN_MEM_READ | IMAGE_SCN_MEM_WRITE
 ```
 
 
@@ -100,7 +100,7 @@ The following differences have been noted between the `LegoRR.exe` and `LegoRRCE
 
 ```diff
 !                       IMAGE_RESOURCE_DIRECTORY         [1]
-= 00771028 00 00 00 00     ddw       0h                      Characterists
+= 00771028 00 00 00 00     ddw       0h                      Characteristics
 - 0077102c e0 49 ef 37     ddw       37EF49E0h               TimeDateStamp
 + 0077102c 00 00 00 00     ddw       0h                      TimeDateStamp
 = 00771030 00 00           dw        0h                      MajorVersion
@@ -110,7 +110,7 @@ The following differences have been noted between the `LegoRR.exe` and `LegoRRCE
 
 
 !                       IMAGE_RESOURCE_DIRECTORY         [4]
-= 00771070 00 00 00 00     ddw       0h                      Characterists
+= 00771070 00 00 00 00     ddw       0h                      Characteristics
 - 00771074 e0 49 ef 37     ddw       37EF49E0h               TimeDateStamp
 + 00771074 00 00 00 00     ddw       0h                      TimeDateStamp
 = 00771078 00 00           dw        0h                      MajorVersion
