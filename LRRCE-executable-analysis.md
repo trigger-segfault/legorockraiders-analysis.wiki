@@ -21,11 +21,11 @@ The following differences have been noted between the `LegoRR.exe` and `LegoRRCE
 ```diff
 !                       IMAGE_OPTIONAL_HEADER32
 
-#  +0x1e00
+#  +0x1e00  (increased size of .rsrc)
 - 004000a0 00 1A 2d 00     ddw       2D1A00h                 SizeOfInitializedData
 + 004000a0 00 38 2d 00     ddw       2D3800h                 SizeOfInitializedData
 
-#  +0x5000
+#  +0x3000  (accounts for 0x1000 section alignment)
 - 004000d0 00 20 37 00     ddw       372000h                 SizeOfImage
 + 004000d0 00 50 37 00     ddw       375000h                 SizeOfImage
 
@@ -56,11 +56,14 @@ The following differences have been noted between the `LegoRR.exe` and `LegoRRCE
 = 00400218 2e 72 73 72 63  char[8]   ".rsrc"                 Name
            00 00 00
 !                       Misc                             Misc
+#  +0x1cf8
 - 00400220 78 0b 00 00     ddw       B78h                    PhysicalAddress / VirtualSize
 + 00400220 70 28 00 00     ddw       2870h                   PhysicalAddress / VirtualSize
 = 00400224 00 10 37 00     ibo32     371000h                 VirtualAddress
+#  +0x1e00
 - 00400228 00 0c 00 00     ddw       C00h                    SizeOfRawData
 + 00400228 00 2a 00 00     ddw       2A00h                   SizeOfRawData
+= 0040022c 00 32 0b 00     ddw       B3200h                  PointerToRawData
 
 
 !                       IMAGE_SECTION_HEADER             [5] ".IIDKing"
