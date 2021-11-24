@@ -75,7 +75,7 @@ Numbers with <code>&ge;</code> will **also** be applied at higher levels. Number
 |:------------|:---|:----------|
 |   =&nbsp;`0`|Off|The `-showversion` option will be properly displayed.|
 |&ge;&nbsp;`1`|Basic|Allows skipping intro videos and enables debug keys. Overrides the following Lego.cfg properties:<br>`ShowDebugToolTips TRUE`<br>`AllowDebugKeys TRUE`<br>`AllowEditMode TRUE`|
-|&ge;&nbsp;`2`|Quick gameplay|Disables certain non-NERPs failure conditions(?), and preserves game speed in eye view and shoulder view.|
+|&ge;&nbsp;`2`|Quick gameplay|Disables certain non-NERPs failure conditions(?), and preserves game speed in eye view and shoulder view. Unlocks all levels in similar fashion to `-testlevels`.|
 |&ge;&nbsp;`3`|No front end|Disable Front End screens, menus, and intro videos. Overrides the following Lego.cfg properties:<br>`DontPlayAvis TRUE`<br>`FrontEnd FALSE`|
 |&ge;&nbsp;`4`|No mission|Disables mission start/end briefing, and prevents level failure.|
 |&ge;&nbsp;`5`|No&nbsp;auto&#8209;speed|Landslides and other danger events will never reset the game speed. Functionally disables the following in-game options:<br>`Automatic Game Speed: ON`|
