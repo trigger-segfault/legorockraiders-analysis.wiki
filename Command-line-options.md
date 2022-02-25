@@ -14,7 +14,7 @@ Command line options are case insensitive. Quotes should not be used to surround
 |`-best`           |*"**Best** fit"*, Skips showing the Mode Selection dialog and automatically chooses the last driver/device, and first screen mode in list.|
 |`-window`         |Launches in windowed mode when used with the `-best` option.|
 |`-debug`          |Adds the following screen resolutions to the Mode Selection dialog:<br>`800x600 (16 bit)`<br>`1024x768 (16 bit)`|
-|`-debugcomplete`  |Enables the following debug keys: (automatically applies `-debug` option)<br><kbd>D</kbd> "Instantly fails the current level."<br><kbd>S</kbd> "Instantly completes the current level."<br><kbd>RCtrl</kbd>+<kbd>S</kbd> "Instantly fails the current level with reason, too many crystals stolen."<br><kbd>O</kbd> "Decreases oxygen level." (hold effect)|
+|`-debugcomplete`  |Enables the following debug keys: (automatically applies `-debug` option)<br><kbd>LCtrl</kbd>+<kbd>D</kbd> "Instantly fails the level."<br><kbd>LCtrl</kbd>+<kbd>S</kbd> "Instantly completes the level."<br><kbd>RCtrl</kbd>+<kbd>S</kbd> "Instantly fails the level with reason, too many crystals stolen."<br><kbd>O</kbd> "Decreases oxygen level." (while held)<br>Note these are also enabled by `AllowDebugKeys` or the `-programmer` option.|
 |`-dualmouse`      |Enables separate detection of left and right mouse button presses.|
 |`-testercall`     |Lists the Lego.cfg level name next to the real name in the Level Select screen (i.e. "`Driller Night! (Level01)`"), (also applies `-programmer 2` when not specified).|
 |`-testlevels`     |Unlocks all levels in Level Select screen (unlocks will not persist in save games).|
