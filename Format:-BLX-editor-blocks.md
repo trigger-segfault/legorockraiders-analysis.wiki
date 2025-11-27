@@ -30,7 +30,7 @@ Unlike the `.map` files, however, `.blx` files *are* the predecessor to an older
 
 ```
 channel: RRRR RGGG GGGB BBBB
-    bit: 31                0
+    bit: 15                0
 ```
 
 
